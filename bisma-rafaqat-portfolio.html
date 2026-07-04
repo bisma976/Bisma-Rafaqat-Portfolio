@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bisma Rafaqat — Virtual Assistant &amp; Social Media Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1B17;
+    --surface:#152420;
+    --surface-2:#1C2F28;
+    --text:#F3EFE4;
+    --muted:#93A69B;
+    --gold:#FFB627;
+    --mint:#4ADE9B;
+    --line:rgba(243,239,228,0.12);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--mint); outline-offset:3px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:20;
+    background:rgba(14,27,23,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-mark{font-family:'Fraunces', serif; font-weight:600; font-size:1.1rem; letter-spacing:0.02em;}
+  .nav-links{display:flex; gap:26px; font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase;}
+  .nav-links a{color:var(--muted); text-decoration:none;}
+  .nav-links a:hover{color:var(--text);}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{
+    padding:100px 0 60px;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--mint);
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--mint);
+    box-shadow:0 0 0 0 rgba(74,222,155,0.6);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(74,222,155,0.55);}
+    70%{box-shadow:0 0 0 9px rgba(74,222,155,0);}
+    100%{box-shadow:0 0 0 0 rgba(74,222,155,0);}
+  }
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    line-height:1.03;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  h1.title em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--gold);
+  }
+  .hero-sub{
+    max-width:620px;
+    color:var(--muted);
+    font-size:1.08rem;
+    margin:0 0 34px;
+  }
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px;}
+  .btn{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:0.92rem;
+    padding:13px 24px;
+    border-radius:999px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{background:var(--gold); color:#14231D;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--mint); color:var(--mint); transform:translateY(-2px);}
+
+  /* TICKER — signature element */
+  .ticker-shell{
+    margin-top:56px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+    overflow:hidden;
+    position:relative;
+  }
+  .ticker-shell::before, .ticker-shell::after{
+    content:""; position:absolute; top:0; bottom:0; width:60px; z-index:2;
+  }
+  .ticker-shell::before{left:0; background:linear-gradient(90deg, var(--surface), transparent);}
+  .ticker-shell::after{right:0; background:linear-gradient(270deg, var(--surface), transparent);}
+  .ticker-track{
+    display:flex;
+    width:max-content;
+    animation:scroll-left 32s linear infinite;
+  }
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .ticker-item{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.88rem;
+    color:var(--text);
+    white-space:nowrap;
+    padding:16px 34px;
+    border-right:1px solid var(--line);
+  }
+  .ticker-item strong{color:var(--mint);}
+
+  /* SECTIONS */
+  section{padding:78px 0;}
+  section.alt{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 10px;
+  }
+  h2.h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(1.8rem, 3.4vw, 2.5rem);
+    margin:0 0 30px;
+    max-width:680px;
+  }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--muted); font-size:1.02rem; max-width:56ch;}
+  .pull{
+    font-family:'Fraunces', serif;
+    font-size:2.6rem;
+    color:var(--gold);
+    line-height:1;
+  }
+  .pull-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-top:6px;
+  }
+  .pull-block{border-left:2px solid var(--line); padding-left:20px; margin-bottom:28px;}
+
+  /* SERVICES */
+  .cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;}
+  @media (max-width:800px){ .cards{grid-template-columns:1fr;} }
+  .card{
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 26px;
+  }
+  .card .num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--mint);
+    font-size:0.82rem;
+    margin-bottom:16px;
+    display:block;
+  }
+  .card h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.25rem;
+    margin:0 0 12px;
+  }
+  .card ul{margin:0; padding-left:18px; color:var(--muted); font-size:0.94rem;}
+  .card li{margin-bottom:6px;}
+
+  /* TIMELINE */
+  .timeline{border-left:1px solid var(--line); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 40px 32px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-6.5px; top:4px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--gold);
+  }
+  .tl-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--mint);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .tl-role{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.2rem;
+    margin:6px 0 4px;
+  }
+  .tl-org{color:var(--muted); font-size:0.9rem; margin-bottom:10px;}
+  .tl-item ul{margin:0; padding-left:18px; color:var(--muted); font-size:0.94rem;}
+  .tl-item li{margin-bottom:4px;}
+
+  /* TOOLS / CHIPS */
+  .chip-group{margin-bottom:26px;}
+  .chip-group h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--muted);
+    margin:0 0 12px;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    border:1px solid var(--line);
+    background:var(--surface-2);
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:0.86rem;
+  }
+
+  /* TWO COL for languages/education */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media (max-width:700px){ .two-col{grid-template-columns:1fr;} }
+  .info-block h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  .lang-row{display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding:10px 0; font-size:0.95rem;}
+  .lang-row span:last-child{color:var(--muted); font-family:'IBM Plex Mono', monospace; font-size:0.82rem;}
+
+  /* FOOTER / CONTACT */
+  footer{padding:80px 0 50px;}
+  .contact-box{
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:52px 44px;
+    text-align:center;
+  }
+  .contact-box h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    margin:0 0 16px;
+  }
+  .contact-box p{color:var(--muted); margin:0 0 30px;}
+  .contact-links{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .foot-note{
+    text-align:center; color:var(--muted); font-size:0.82rem;
+    margin-top:40px; font-family:'IBM Plex Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">Bisma Rafaqat</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#tools">Tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> Open for remote work · Pakistan (GMT+5)</div>
+      <h1 class="title">Runs the inbox,<br>the calendar, and<br>the <em>feed</em> — so you don't have to.</h1>
+      <p class="hero-sub">Virtual Assistant &amp; Social Media Manager with a nutrition-science background. I keep client operations organized and turn content calendars into consistent, growing communities.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:bismarafaqat6@gmail.com">Email Bisma</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/bisma-rafaqat-78aa94222" target="_blank" rel="noopener">View LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="ticker-shell">
+      <div class="ticker-track">
+        <div class="ticker-item"><strong>5,000+</strong> Instagram followers built organically</div>
+        <div class="ticker-item"><strong>100K–200K</strong> views on individual posts</div>
+        <div class="ticker-item"><strong>Top 3</strong> trending hashtags achieved on X</div>
+        <div class="ticker-item"><strong>2020–Present</strong> independent social media management</div>
+        <div class="ticker-item"><strong>B2/C1</strong> professional English proficiency</div>
+        <div class="ticker-item"><strong>MPhil</strong> Nutrition / Food Science, 2024–2026</div>
+        <!-- duplicate for seamless loop -->
+        <div class="ticker-item"><strong>5,000+</strong> Instagram followers built organically</div>
+        <div class="ticker-item"><strong>100K–200K</strong> views on individual posts</div>
+        <div class="ticker-item"><strong>Top 3</strong> trending hashtags achieved on X</div>
+        <div class="ticker-item"><strong>2020–Present</strong> independent social media management</div>
+        <div class="ticker-item"><strong>B2/C1</strong> professional English proficiency</div>
+        <div class="ticker-item"><strong>MPhil</strong> Nutrition / Food Science, 2024–2026</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <p class="kicker">About</p>
+        <h2 class="h2">Detail-oriented behind the scenes, energetic in front of the audience.</h2>
+        <p>Bisma splits her time between two things that sound different but reward the same skill set: managing the operational side of a business — inboxes, calendars, CRM records, candidate outreach — and running social accounts that people actually stick around for. She's spent six years growing communities from scratch on Instagram, X, TikTok, and Facebook, and brings the same structure to client admin work: clear documentation, dependable follow-through, and a habit of following instructions precisely rather than improvising around them.</p>
+        <p>She's currently completing an MPhil in Nutrition / Food Science, which shows up in her work as a sharper eye for health and wellness content — and as first-hand experience turning research into content people understand.</p>
+      </div>
+      <div>
+        <div class="pull-block">
+          <div class="pull">5,000+</div>
+          <div class="pull-label">Instagram community built organically</div>
+        </div>
+        <div class="pull-block">
+          <div class="pull">200K</div>
+          <div class="pull-label">Peak views on a single organic post</div>
+        </div>
+        <div class="pull-block" style="border-color:transparent; margin-bottom:0;">
+          <div class="pull">6 yrs</div>
+          <div class="pull-label">Independent social media management</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="services">
+    <div class="wrap">
+      <p class="kicker">What she handles</p>
+      <h2 class="h2">Three ways to hand things off</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>Admin &amp; client support</h3>
+          <ul>
+            <li>Email, chat, and Zoom communication</li>
+            <li>Calendar management &amp; scheduling</li>
+            <li>Task coordination and follow-ups</li>
+            <li>Data entry and CRM record-keeping (ClickUp)</li>
+            <li>Candidate research and outreach</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>Social media management</h3>
+          <ul>
+            <li>Content calendars &amp; posting schedules</li>
+            <li>Instagram, X, TikTok, Facebook growth</li>
+            <li>Trend and hashtag campaigns</li>
+            <li>Community management &amp; engagement</li>
+            <li>Analytics tracking and reporting</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>Content creation</h3>
+          <ul>
+            <li>Short-form video (CapCut, InShot, TikTok)</li>
+            <li>Graphics &amp; templates in Canva, Picsart</li>
+            <li>Caption writing &amp; copy for health/wellness</li>
+            <li>Pinterest posting &amp; basic funnel structuring</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="kicker">Experience</p>
+      <h2 class="h2">Where the work has happened</h2>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date">June 2026 — Present</div>
+          <div class="tl-role">Intern</div>
+          <div class="tl-org">Al-Khidmat Foundation · Remote</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2026</div>
+          <div class="tl-role">Recruiting &amp; Outreach</div>
+          <div class="tl-org">Remote</div>
+          <ul>
+            <li>Researched candidate profiles using LinkedIn</li>
+            <li>Conducted outreach to prospective candidates</li>
+            <li>Organized candidate information using spreadsheets</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2025 — Present</div>
+          <div class="tl-role">Freelance Virtual Assistant &amp; Nutrition Consultant</div>
+          <div class="tl-org">Remote</div>
+          <ul>
+            <li>Managed client communication, email handling, and appointment scheduling</li>
+            <li>Assisted with content creation for health blogs and online platforms</li>
+            <li>Supported digital marketing including Pinterest posting and funnel structuring</li>
+            <li>Maintained client records using spreadsheets and CRM workflows</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2023</div>
+          <div class="tl-role">Nutritionist Intern</div>
+          <div class="tl-org">Shaikh Zayed Hospital · Onsite</div>
+          <ul>
+            <li>Assisted in patient diet planning and nutritional assessments</li>
+            <li>Supported documentation and record maintenance</li>
+            <li>Worked with healthcare professionals on dietary interventions</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2020 — Present</div>
+          <div class="tl-role">Social Media Manager, Independent</div>
+          <div class="tl-org">Instagram · X · TikTok · Facebook</div>
+          <ul>
+            <li>Grew an Instagram community past 5,000 followers organically</li>
+            <li>Ran X trend campaigns that hit Top 3 trending for influencer birthdays, releases, and events</li>
+            <li>Produced short-form video and graphics tailored per platform</li>
+            <li>Multiple posts reached 100,000–200,000+ organic views</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="tools">
+    <div class="wrap two-col">
+      <div>
+        <p class="kicker">Toolkit</p>
+        <h2 class="h2" style="margin-bottom:26px;">Tools &amp; platforms</h2>
+
+        <div class="chip-group">
+          <h4>Operations</h4>
+          <div class="chips">
+            <span class="chip">Google Docs</span>
+            <span class="chip">Google Sheets</span>
+            <span class="chip">Microsoft Excel (basic)</span>
+            <span class="chip">ClickUp</span>
+            <span class="chip">Zoom</span>
+          </div>
+        </div>
+        <div class="chip-group">
+          <h4>Content &amp; social</h4>
+          <div class="chips">
+            <span class="chip">Canva</span>
+            <span class="chip">CapCut</span>
+            <span class="chip">InShot</span>
+            <span class="chip">Picsart</span>
+            <span class="chip">TikTok</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="info-block" style="margin-bottom:34px;">
+          <h4>Education</h4>
+          <p style="margin:0; font-size:0.95rem;"><strong style="font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem;">MPhil, Nutrition / Food Science</strong><br>
+          <span style="color:var(--muted);">2024–2026 · Research on functional food development and health optimization. Dissertation on integrating Annona muricata leaves into cheese for health benefits.</span></p>
+        </div>
+        <div class="info-block">
+          <h4>Languages</h4>
+          <div class="lang-row"><span>English</span><span>Professional (B2/C1)</span></div>
+          <div class="lang-row"><span>Urdu</span><span>Native</span></div>
+          <div class="lang-row" style="border-bottom:none;"><span>Punjabi</span><span>Native</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Currently managing</p>
+      <h2 class="h2" style="margin-bottom:14px;">Food and Life — Way to Better Life</h2>
+      <p style="color:var(--muted); max-width:56ch; margin-bottom:0;">
+        Store and content handled by Bisma. <a href="https://foodandlife.gumroad.com/" target="_blank" rel="noopener">foodandlife.gumroad.com</a>
+      </p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>Let's get your calendar and content off your plate.</h2>
+        <p>Currently taking on new remote VA and social media clients.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:bismarafaqat6@gmail.com">bismarafaqat6@gmail.com</a>
+          <a class="btn btn-ghost" href="tel:+923063395008">+92 306 3395008</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/bisma-rafaqat-78aa94222" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <p class="foot-note">Based in Pakistan · Working remote, worldwide</p>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>
